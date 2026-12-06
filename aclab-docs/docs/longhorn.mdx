@@ -1,0 +1,88 @@
+---
+sidebar_position: 2
+title: Longhorn storage
+---
+
+# Longhorn storage
+
+Longhorn provides replicated block storage on the two-node OpenShift lab cluster. It is deployed by Argo CD from the `ocp-lab` repository.
+
+## What is deployed
+
+| Item | Value |
+|---|---|
+| Argo CD Application | `in-cluster-longhorn-system` |
+| Source | `agent-two-node/platform/longhorn-system` in `amayacitta/ocp-lab` |
+| Chart | wrapper chart around the upstream `longhorn` chart, version `1.13.0` |
+| Namespace | `longhorn-system` |
+| Storage nodes | `master0` and `master1`, one NVMe disk each (tag `nvme`) |
+| Default StorageClass | `longhorn` (volume expansion allowed, `Delete` reclaim) |
+| Extra StorageClass | `longhorn-static` |
+
+Besides the upstream chart, the wrapper adds a `MachineConfig`, the node and disk `Setting`/`Job` resources, a `VolumeSnapshotClass`, a `NetworkPolicy` and a `Route` for the UI.
+
+## How a change reaches the cluster
+
+```mermaid
+flowchart LR
+  dev([Edit values or chart]) -->|git push| repo[(ocp-lab on GitHub)]
+  repo -->|poll / refresh| argo[Argo CD<br/>openshift-platform ApplicationSet]
+  argo --> app[Application<br/>in-cluster-longhorn-system]
+  app -->|helm template| diff{Diff vs live}
+  diff -->|OutOfSync| sync[Manual sync<br/>platform apps]
+  diff -->|Synced| done([Healthy])
+  sync --> cluster[(longhorn-system<br/>namespace)]
+  cluster --> done
+```
+
+Platform applications have automated sync turned off, so a person presses **Sync** after reviewing the diff. Apps in the `apps/` folder (like this site) sync automatically.
+
+## How this site is built and deployed
+
+This page is served by the same pipeline it describes.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor Dev as You
+  participant GH as GitHub (docusaurus repo)
+  participant CI as GitHub Actions
+  participant REG as GHCR
+  participant IU as Argo CD Image Updater
+  participant GIT as GitHub (ocp-lab repo)
+  participant ARGO as Argo CD
+  participant OCP as OpenShift
+
+  Dev->>GH: push to main
+  GH->>CI: trigger "Build and push image"
+  CI->>REG: push ghcr.io/amayacitta/docusaurus:sha-xxxx
+  loop every 2 minutes
+    IU->>REG: list tags (sha-*)
+  end
+  IU->>GIT: write new image.tag back to the app
+  GIT-->>ARGO: new commit detected
+  ARGO->>OCP: sync in-cluster-docusaurus
+  OCP-->>ARGO: Deployment rolls out, app Healthy
+```
+
+## Watching it happen
+
+1. Push a change to `aclab-docs/` and open the **Actions** tab in the `docusaurus` repository.
+2. When the image is pushed, check the new `sha-` tag under the package in GHCR.
+3. Within a couple of minutes the Image Updater commits the tag to `ocp-lab`.
+4. In the Argo CD UI, open `in-cluster-docusaurus` and watch it go `OutOfSync` to `Synced` while the pod is replaced.
+
+```bash
+oc get pods -n docusaurus -w
+oc logs -n openshift-gitops deploy/openshift-gitops-argocd-image-updater-controller -f
+```
+
+## Health checks
+
+```bash
+oc get pods -n longhorn-system
+oc get sc
+oc get applications.argoproj.io -n openshift-gitops in-cluster-longhorn-system
+```
+
+All Longhorn pods should be `Running`, except the one-shot `longhorn-node` job, which shows `Completed`.
