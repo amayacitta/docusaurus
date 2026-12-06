@@ -77,6 +77,10 @@ oc get pods -n docusaurus -w
 oc logs -n openshift-gitops deploy/openshift-gitops-argocd-image-updater-controller -f
 ```
 
+## Pipeline test
+
+This section was added to trigger a rebuild and check that a new `sha-` tag is detected and rolled out.
+
 ## Health checks
 
 ```bash
