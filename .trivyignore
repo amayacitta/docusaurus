@@ -1,0 +1,5 @@
+# domutils < 4.1.0 (DoS only). Pulled in at build time by Docusaurus via cheerio 1.0.0-rc.12
+# and renderkid; neither supports domutils 4 yet, and it only parses our own site content.
+# Remove once Docusaurus ships with domutils >= 4.1.0. Entries expire so they get re-reviewed.
+CVE-2026-145164 exp:2027-03-31
+CVE-2026-145165 exp:2027-03-31
