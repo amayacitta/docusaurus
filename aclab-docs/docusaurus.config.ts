@@ -5,8 +5,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'My Site',
-  tagline: 'Dinosaurs are cool',
+  title: 'AMAYACITTA.CO.UK',
+  tagline: 'Tales from a Principal Consultant',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -37,6 +37,7 @@ const config: Config = {
 
   markdown: {
     mermaid: true,
+    format: 'detect',
   },
 
   themes: ['@docusaurus/theme-mermaid'],
@@ -54,14 +55,14 @@ const config: Config = {
         },
         blog: {
           showReadingTime: true,
+          blogTitle: 'Tales from a Principal Consultant',
+          blogDescription: 'Practical engineering notes on private cloud, Kubernetes, VMware Cloud Foundation and OpenShift.',
+          blogSidebarTitle: 'Recent posts',
+          blogSidebarCount: 'ALL',
           feedOptions: {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -81,7 +82,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'My Site',
+      title: 'AMAYACITTA.CO.UK',
       logo: {
         alt: 'My Site Logo',
         src: 'img/logo.svg',
@@ -145,7 +146,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+      copyright: `© Copyright ${new Date().getFullYear()} Amayacitta Gill. Built with Docusaurus.`,
     },
     prism: {
       theme: prismThemes.github,

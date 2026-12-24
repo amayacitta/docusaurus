@@ -1,30 +1,81 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Styled after amayacitta.co.uk: green accent, near-black header/footer.
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: #009223;
+  --ifm-color-primary-dark: #008320;
+  --ifm-color-primary-darker: #007c1e;
+  --ifm-color-primary-darkest: #006619;
+  --ifm-color-primary-light: #00a126;
+  --ifm-color-primary-lighter: #00a828;
+  --ifm-color-primary-lightest: #00be2d;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-heading-color: #212121;
+  --site-dark: #0f1012;
+  --site-wrap: #eff2f7;
+  --ifm-footer-background-color: #0f1012;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary: #25c24a;
+  --ifm-color-primary-dark: #21af43;
+  --ifm-color-primary-darker: #1fa53f;
+  --ifm-color-primary-darkest: #1a8834;
+  --ifm-color-primary-light: #2fd655;
+  --ifm-color-primary-lighter: #3bd95f;
+  --ifm-color-primary-lightest: #5ddf7b;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-heading-color: #f2f2f2;
+  --site-wrap: #18191b;
+}
+
+/* Dark navbar with green active/hover state */
+.navbar {
+  background-color: var(--site-dark);
+  border-bottom: 3px solid var(--ifm-color-primary);
+}
+
+.navbar .navbar__brand,
+.navbar .navbar__title,
+.navbar .navbar__link,
+.navbar .navbar__toggle,
+.navbar .clean-btn {
+  color: #fff;
+}
+
+.navbar__title {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.navbar .navbar__link:hover,
+.navbar .navbar__link--active {
+  color: #fff;
+  background: var(--ifm-color-primary);
+  border-radius: 4px;
+}
+
+/* Footer copyright bar */
+.footer--dark .footer__copyright {
+  color: #bbb;
+}
+
+/* Blog list: card style like the WordPress theme */
+.blog-wrapper main article[itemprop='blogPost'] {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.markdown img {
+  border-radius: 4px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12);
+}
+
+.markdown h2 {
+  border-left: 4px solid var(--ifm-color-primary);
+  padding-left: 0.6rem;
 }

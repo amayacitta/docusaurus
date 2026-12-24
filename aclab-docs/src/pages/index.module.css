@@ -1,23 +1,129 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
 .heroBanner {
   padding: 4rem 0;
   text-align: center;
+  background: var(--site-dark);
+  color: #fff;
+  border-bottom: 4px solid var(--ifm-color-primary);
+}
+
+.heroTitle {
+  color: #fff;
+  font-size: 2.6rem;
+}
+
+.heroSubtitle {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  color: #bbb;
+}
+
+.main {
+  background: var(--site-wrap);
+  padding: 3rem 0 4rem;
+}
+
+.sectionTitle {
   position: relative;
-  overflow: hidden;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 60px;
+  height: 3px;
+  background: var(--ifm-color-primary);
 }
 
-.buttons {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.75rem;
+}
+
+.card {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  background: var(--ifm-background-surface-color);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.cardImage {
+  position: relative;
+  display: block;
+  height: 200px;
+  overflow: hidden;
+  background: var(--site-dark);
+}
+
+.cardImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--ifm-color-primary);
+  border-radius: 3px;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.cardTitle a {
+  color: var(--ifm-heading-color);
+}
+
+.cardTitle a:hover {
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+}
+
+.meta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.readMore {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 4px;
+  color: var(--ifm-heading-color);
+  font-weight: 600;
+}
+
+.readMore:hover {
+  background: var(--ifm-color-primary);
+  color: #fff;
+  text-decoration: none;
 }

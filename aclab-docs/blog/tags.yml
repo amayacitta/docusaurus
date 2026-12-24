@@ -1,19 +1,19 @@
-facebook:
-  label: Facebook
-  permalink: /facebook
-  description: Facebook tag description
+vcf:
+  label: VCF
+  permalink: /vcf
+  description: VMware Cloud Foundation
 
-hello:
-  label: Hello
-  permalink: /hello
-  description: Hello tag description
+vks:
+  label: VKS
+  permalink: /vks
+  description: vSphere Kubernetes Service
 
-docusaurus:
-  label: Docusaurus
-  permalink: /docusaurus
-  description: Docusaurus tag description
+vpc:
+  label: VPC
+  permalink: /vpc
+  description: NSX VPC networking
 
-hola:
-  label: Hola
-  permalink: /hola
-  description: Hola tag description
+vmware:
+  label: VMware
+  permalink: /vmware
+  description: VMware by Broadcom
